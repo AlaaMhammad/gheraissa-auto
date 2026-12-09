@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-size: 16px;
+  
+  /* Automotive Color Palette */
+  --deep-black: #0A0A0A;
+  --dark-gray: #1A1A1A;
+  --medium-gray: #2A2A2A;
+  --light-gray: #666666;
+  --metallic-gray: #999999;
+  --dark-red: #B91C1C;
+  --darker-red: #991B1B;
+  --pure-white: #FFFFFF;
+  
+  /* Background System */
+  --background: var(--deep-black);
+  --foreground: var(--pure-white);
+  
+  /* Surface Colors */
+  --card: var(--dark-gray);
+  --card-foreground: var(--pure-white);
+  
+  /* Typography */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+  
+  /* Spacing System */
+  --padding-global: 24px;
+  --padding-section: 48px;
+  --gap-default: 16px;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  /* Border Width */
+  --border-light: 2px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+}
+
+@layer base {
+  * {
+    @apply outline-none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans Arabic', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/**
+ * Automotive Typography
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: 2.5rem;
+      font-weight: var(--font-weight-extra-bold);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--pure-white);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--pure-white);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--pure-white);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    h4 {
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+      color: var(--pure-white);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    p {
+      font-size: 1rem;
+      font-weight: var(--font-weight-regular);
+      line-height: 1.6;
+      color: var(--metallic-gray);
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.5;
+      color: var(--pure-white);
+    }
+
+    button {
+      font-size: 1rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.5;
+      font-family: 'Tajawal', sans-serif;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/**
+ * Animations
+ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/**
+ * Utility Classes
+ */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Red Glow for accent elements */
+.glow-red {
+  box-shadow: 0 0 30px rgba(185, 28, 28, 0.3);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
